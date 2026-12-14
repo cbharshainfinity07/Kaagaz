@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="320" viewBox="0 0 1120 320" role="img" aria-labelledby="title description">
+  <title id="title">Kaagaz</title>
+  <desc id="description">A document inside a camera frame beside the Kaagaz wordmark.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#112b24"/>
+      <stop offset="1" stop-color="#205144"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#92b6a5" opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="1120" height="320" rx="24" fill="url(#background)"/>
+  <path d="M692 0H1096a24 24 0 0 1 24 24v272a24 24 0 0 1-24 24H692Z" fill="url(#grid)"/>
+  <path d="M692 44v232" stroke="#729d89" opacity=".6"/>
+  <g fill="#f6f2e6">
+    <text x="70" y="84" fill="#a8dbc2" font-family="system-ui, sans-serif" font-size="16" font-weight="650" letter-spacing="2">iQOO BUILDERS CUP / PRODUCTIVITY</text>
+    <text x="66" y="170" font-family="Georgia, serif" font-size="86" letter-spacing="-3">Kaagaz</text>
+    <text x="71" y="235" font-family="system-ui, sans-serif" font-size="25">Read paperwork. Hear what to do next.</text>
+  </g>
+  <g transform="translate(810 62)">
+    <path d="M0 42V10A10 10 0 0 1 10 0h32m108 0h32a10 10 0 0 1 10 10v32m0 112v32a10 10 0 0 1-10 10h-32m-108 0H10a10 10 0 0 1-10-10v-32" fill="none" stroke="#a8dbc2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M49 25h68l26 26v119H49Z" fill="#f6f2e6"/>
+    <path d="M117 25v26h26" fill="#a8dbc2"/>
+    <path d="M70 78h52m-52 22h52m-52 22h33" fill="none" stroke="#205144" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-18 149h228" stroke="#a8dbc2" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

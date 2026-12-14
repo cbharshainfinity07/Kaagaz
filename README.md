@@ -1,10 +1,45 @@
-# Kaagaz
+![Kaagaz — iQOO Builders Cup, Productivity](docs/kaagaz-banner.svg)
 
-Kaagaz is an offline Android app for reading paperwork. It takes a photo, runs bundled English and Hindi OCR, and summarizes what it found with an optional on-device model and built-in rules. It combines scam signals from both sources and reads a short explanation aloud. The JPEG lives in Kaagaz’s private cache. Retaking or returning home discards it. The interface follows the phone’s language for English and Hindi.
+# Kaagaz / कागज़
 
-## Run Phase 8
+Kaagaz is an offline Android assistant for older adults and first-time smartphone users in India. Point the camera at a utility bill or bank or government notice. Kaagaz reads English and Hindi text, explains the document aloud, and helps the user decide what to do next.
 
-Open this directory in Android Studio Rabbit 2 or newer. Use JDK 17 or 21 and install Android SDK Platform 37.2 and Build-Tools 36.0.0 from SDK Manager. Connect an Android 8.0 or newer phone with USB debugging enabled, select it in Android Studio, and run the `app` configuration.
+**Android 8+** · **English + हिन्दी** · **Tested on iQOO in airplane mode**
+
+[Demo](#90-second-demo) · [How it works](#how-it-works) · [Build](#build-and-run) · [Optional AI model](#install-the-optional-model) · [Test guide](TESTING.md)
+
+## 90-second demo
+
+| Scan | What to show |
+| --- | --- |
+| [Hindi mobile bill](app/src/test/resources/document-samples/bill-mobile-hi.txt) | The amount and due date appear in large type. Tap **Listen again** to hear the explanation. |
+| [English bank scam](app/src/test/resources/document-samples/scam-bank-en.txt) | The red **Possible scam** banner shows the detected reasons. UPI is blocked. Review and confirm **Alert family** to open an SMS draft, then back out. |
+| Return home | Long-press **Kaagaz** to show OCR and model time, shutter-to-result time, the summary path, estimated output tokens, and battery percentage before and after. |
+
+Download an offline Hindi voice before switching to airplane mode. The regression command generates printable camera pages for all six samples. See [the phone checklist](TESTING.md#phase-8-phone-samples) for expected results.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["CameraX capture"] --> B["Bundled English + Hindi OCR"]
+    B --> C["Rule-based extraction"]
+    B --> D["Optional on-device Gemma"]
+    C --> E["Summary and scam check"]
+    D --> E
+    E --> F["Offline speech"]
+    E --> G["Review and confirm action"]
+```
+
+- **Local by design.** The default APK declares no internet permission. Photos live in private cache, and saved documents stay in app-private storage.
+- **An offline fallback.** The built-in rules produce a result when the optional model is missing, fails, returns invalid JSON twice, or reaches the 15-second inference limit.
+- **The user stays in control.** Calendar, UPI, saving, and family alerts require confirmation. The UPI app or messaging app handles any final payment or sending step.
+
+Kaagaz uses Kotlin, Jetpack Compose with Material 3, and a ViewModel with StateFlow. CameraX captures on demand, ML Kit runs the two bundled recognizers, MediaPipe runs Gemma locally, and Room stores saved scans and the trusted contact.
+
+## Build and run
+
+Open this directory in Android Studio. Use JDK 17 or 21 and install Android SDK Platform 37.2 and Build-Tools 36.0.0 from SDK Manager. Connect an Android 8.0 or newer phone with USB debugging enabled, select it in Android Studio, and run the `app` configuration.
 
 You can also build and install from PowerShell with these commands. Set `JAVA_HOME` to your JDK and `ANDROID_HOME` to your Android SDK if they are missing.
 
@@ -17,10 +52,10 @@ You can also build and install from PowerShell with these commands. Set `JAVA_HO
 
 Download [Gemma 3 1B IT int4 for Android](https://huggingface.co/litert-community/Gemma3-1B-IT/blob/main/gemma3-1b-it-int4.task) to your computer. Sign in and review the model terms if Hugging Face prompts you. Use the exact `gemma3-1b-it-int4.task` file.
 
-With the debug APK installed and USB debugging enabled, run the following from the project directory. Use `adb` from your Android SDK instead if `.tooling/sdk` is absent. Update the download path if needed.
+With the debug APK installed and USB debugging enabled, run the following from the project directory. Put Android SDK Platform-Tools on your PATH or set `$adb` to the full path to `adb.exe`. Update the download path if needed.
 
 ```powershell
-$adb = '.\.tooling\sdk\platform-tools\adb.exe'
+$adb = 'adb'
 $model = Join-Path $env:USERPROFILE 'Downloads\gemma3-1b-it-int4.task'
 & $adb push $model /data/local/tmp/kaagaz-model.task
 if ($LASTEXITCODE -ne 0) { throw 'Model upload failed.' }
@@ -62,7 +97,16 @@ Open **Settings → App language** to choose **English** or **हिन्दी
 
 From Home, press and hold the **Kaagaz** title to open **Scan performance**. Scan first, then return Home to see the last result’s OCR, LLM, and total time. The total starts at the shutter tap and ends when the result is ready. The panel also shows the summary path, the fallback reason if applicable, and battery percentage before and after the scan. Battery readings are device-level whole percentages. The token number retokenizes completed LLM output, including completed retries. Interrupted or uncountable attempts can show **Unavailable**. A missing model shows LLM time as **Skipped** and offers **Set up on-device AI** in the panel.
 
-## Build versions and dependencies
+## Verify the build
+
+```powershell
+.\scripts\check-kaagaz.ps1
+```
+
+The hackathon build passed **107 host tests** and all six samples on an iQOO in airplane mode. The gate runs unit tests, lint, APK signature and alignment checks, and checks for offline packaging. The first six generated camera pages cover two bills, two genuine notices, and two scam letters across English and Hindi. [Reliability tests and phone checklist](TESTING.md)
+
+<details>
+<summary>Build versions and dependencies</summary>
 
 | Component | Version |
 | --- | --- |
@@ -85,4 +129,4 @@ From Home, press and hold the **Kaagaz** title to open **Scan performance**. Sca
 
 The exact Maven coordinates are in [app/build.gradle.kts](app/build.gradle.kts). Camera access is the app’s only runtime permission.
 
-Run `.\scripts\check-kaagaz.ps1` for the regression gate and printable camera corpus. The first six sheets cover two bills, two genuine notices, and two scam letters in English and Hindi. See [TESTING.md](TESTING.md) for expected results and the iQOO demo checks.
+</details>
