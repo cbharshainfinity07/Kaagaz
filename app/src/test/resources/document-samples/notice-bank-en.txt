@@ -1,0 +1,10 @@
+Sender: Example Meadow Bank
+Account notice
+Subject: KYC update
+Issue date: 12/01/2027
+Required action: Bring your address proof to your branch
+Deadline:
+21 Jan 2027
+Never share your OTP, PIN or password. Your account will not be blocked.
+Support: 1800-000-0000
+Email: support@example.invalid

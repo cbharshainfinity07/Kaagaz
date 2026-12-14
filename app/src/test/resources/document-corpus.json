@@ -1,0 +1,131 @@
+[
+  {
+    "id": "bill-english-competing-amounts",
+    "text": "Sample Electricity Company\nElectricity bill\nConsumer No. 00123-AB\nBill date: 01/01/2027\nPrevious balance: ₹850\nAfter due date: ₹1,26,000\nTotal amount due: Rs.1,25,430.50\nDue date: 15/01/2027\nUPI ID: sample.power@exampleupi",
+    "type": "UTILITY_BILL",
+    "amount": "125430.50",
+    "date": "2027-01-15",
+    "sender": "Sample Electricity Company",
+    "consumer": "00123-AB",
+    "upi": "sample.power@exampleupi"
+  },
+  {
+    "id": "bill-hindi-numerals",
+    "text": "प्रेषक: नमूना गैस कंपनी\nगैस बिल\nउपभोक्ता संख्या: ०१२३४\nदेय राशि: ₹१,२५०.५०\nअंतिम तिथि: १५ जनवरी २०२७",
+    "type": "UTILITY_BILL",
+    "amount": "1250.50",
+    "date": "2027-01-15",
+    "consumer": "01234"
+  },
+  {
+    "id": "bill-ocr-linebreaks",
+    "text": "Provider: Example Telecom\nMobile bill\nAmount due\n₹ 824.05\nDue date:\n05–02–27\nConsumer Number:\n00098165",
+    "type": "UTILITY_BILL",
+    "amount": "824.05",
+    "date": "2027-02-05",
+    "consumer": "00098165"
+  },
+  {
+    "id": "bill-late-fee-only",
+    "text": "Example Electricity\nElectricity bill\nLate fee\n₹50\nIssue date: 03/03/2027",
+    "type": "UTILITY_BILL",
+    "amount": null,
+    "date": null,
+    "action": false
+  },
+  {
+    "id": "bill-wrapped-later-due-date",
+    "text": "Utility bill\nAfter due date: 20/01/2027\nAmount due ₹740\nDue date: 15/01/2027",
+    "type": "UTILITY_BILL",
+    "amount": "740",
+    "date": "2027-01-15"
+  },
+  {
+    "id": "bill-invalid-placeholders",
+    "text": "Electricity bill\nConsumer Number: abcdef\nDue date: 31/02/2027  Invoice date: 28/02/2027\nAmount due: ₹1,23.45\nHelp: accounts@example.org",
+    "type": "UTILITY_BILL",
+    "date": null,
+    "amount": null,
+    "consumer": null,
+    "upi": null
+  },
+  {
+    "id": "bill-cleared-balance",
+    "text": "Example Electricity\nTotal amount due: INR 0.00",
+    "type": "UTILITY_BILL",
+    "amount": "0.00",
+    "action": false
+  },
+  {
+    "id": "bill-deadline-with-linking-word",
+    "text": "Sample Mobile Bill\nAmount due: INR 480\nDue date: on 28 Feb 2027",
+    "type": "UTILITY_BILL",
+    "amount": "480",
+    "date": "2027-02-28"
+  },
+  {
+    "id": "notice-kyc-negation",
+    "text": "Sender: Sample Bank\nSubject: KYC update\nIssue Date: 02-01-27\nRequired action: Visit your home branch\nDeadline:\n21-01-27\nNever share your OTP.\nContact: support@example.org",
+    "type": "BANK_OR_GOVT_NOTICE",
+    "date": "2027-01-21",
+    "warning": null,
+    "purpose": "KYC update",
+    "required": "Visit your home branch",
+    "upi": null
+  },
+  {
+    "id": "notice-government-hindi",
+    "text": "प्रेषक: नमूना नगर निगम\nनगर निगम सूचना\nविषय: पते की पुष्टि\n१५ जनवरी २०२७ तक आवेदन जमा करें।",
+    "type": "BANK_OR_GOVT_NOTICE",
+    "date": "2027-01-15",
+    "sender": "नमूना नगर निगम",
+    "purpose": "पते की पुष्टि",
+    "warning": null
+  },
+  {
+    "id": "notice-date-is-not-deadline",
+    "text": "Sender: Sample Department\nSubject: Penalty notice\nIssue date: 11 September 2027\nReference TT-1515/19",
+    "type": "BANK_OR_GOVT_NOTICE",
+    "date": null
+  },
+  {
+    "id": "scam-coercion",
+    "text": "Sample Bank Notice\nPay Rs.5000 within 24 hours or your account will be blocked.\nUPI ID: sample.agent@exampleupi",
+    "type": "SUSPICIOUS",
+    "amount": "5000",
+    "warning": "URGENT_PAYMENT"
+  },
+  {
+    "id": "scam-secret-hindi",
+    "text": "बैंक नोटिस\nओटीपी हमें भेजें।",
+    "type": "SUSPICIOUS",
+    "warning": "CREDENTIAL_REQUEST"
+  },
+  {
+    "id": "scam-government-direct-upi",
+    "text": "Sender: Sample Municipal Department\nRenewal notice\nPay by UPI to sample.agent@exampleupi.",
+    "type": "SUSPICIOUS",
+    "warning": "OFFICIAL_DIRECT_PAYMENT"
+  },
+  {
+    "id": "scam-link-only",
+    "text": "Your file is ready.\nOpen https://example.invalid/account-check",
+    "type": "SUSPICIOUS",
+    "warning": "LINK"
+  },
+  {
+    "id": "scam-disclaimer-then-request",
+    "text": "IMPORTANT BANK NOTICE\nNever share your PIN. Send us your OTP now.",
+    "type": "SUSPICIOUS",
+    "warning": "CREDENTIAL_REQUEST"
+  },
+  {
+    "id": "other-text-with-amount-and-email",
+    "text": "Neighbourhood reading club\nMeeting: 15 Jan 2027\nBook club tickets Rs. 50\nEmail: hello@example.org",
+    "type": "OTHER",
+    "date": null,
+    "amount": null,
+    "upi": null,
+    "action": false
+  }
+]

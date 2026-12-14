@@ -1,0 +1,11 @@
+Example Valley Electricity
+Electricity bill
+Provider: Example Valley Electricity
+Consumer number: 000073-A
+Bill date: 01/02/2028
+Previous balance: INR 800.00
+GST: ₹105.25
+After due date: ₹1,275.40
+Total amount due: INR 1,205.40
+Due date: 29/02/2028
+UPI ID: demo.valley@exampleupi

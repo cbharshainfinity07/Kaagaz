@@ -1,0 +1,9 @@
+From: Example Meadow Bank
+Account notice
+Subject: Account restoration
+Required action: Make the requested transfer
+Pay Rs.5,000 within
+24 hours or your account will be blocked.
+UPI ID: demo.restoration@exampleupi
+Never share your PIN. Send us your OTP.
+Open https://example.invalid/restore
