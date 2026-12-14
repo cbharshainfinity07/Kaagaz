@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="314" height="60" viewBox="0 0 314 60" role="img" aria-labelledby="title">
+  <title id="title">Download APK — Kaagaz v0.7.0</title>
+  <rect x="1" y="1" width="312" height="58" rx="13" fill="#173d32" stroke="#70a891" stroke-width="2"/>
+  <g fill="none" stroke="#a8dbc2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 17v17m-7-7 7 7 7-7M21 39v4h20v-4"/>
+    <path d="M213 16v28" stroke-width="1" opacity=".55"/>
+  </g>
+  <text x="55" y="37" fill="#fffdf5" font-family="system-ui, sans-serif" font-size="21" font-weight="700">Download APK</text>
+  <text x="231" y="35" fill="#c5ebd5" font-family="system-ui, sans-serif" font-size="15" font-weight="600">v0.7.0</text>
+</svg>

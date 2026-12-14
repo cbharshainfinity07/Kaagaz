@@ -1,5 +1,7 @@
 ![Kaagaz — iQOO Builders Cup, Productivity](docs/kaagaz-banner.svg)
 
+[![Download APK — Kaagaz v0.7.0](docs/download-apk.svg)](https://github.com/cbharshainfinity07/Kaagaz/releases/download/v0.7.0/Kaagaz-v0.7.0.apk)
+
 # Kaagaz / कागज़
 
 Kaagaz is an offline Android assistant for older adults and first-time smartphone users in India. Point the camera at a utility bill or bank or government notice. Kaagaz reads English and Hindi text, explains the document aloud, and helps the user decide what to do next.
